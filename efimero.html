@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Efímero · Brewing</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:16px}
+body{font-family:'Outfit',-apple-system,'Helvetica Neue',sans-serif;background:#F5F7F5;color:#1A2B1E;min-height:100vh;padding-bottom:calc(env(safe-area-inset-bottom,0px)+48px);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.hero{padding:56px 24px 36px;text-align:center}
+.hero-origin{font-size:10px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:#6A9E7E;margin-bottom:14px}
+.hero-name{font-family:'Cormorant Garamond','Times New Roman',Georgia,serif;font-style:normal;font-weight:400;font-size:64px;line-height:1.0;color:#1A2B1E;margin-bottom:10px;letter-spacing:0.02em}
+.hero-meta{font-size:12px;font-weight:300;color:#7A9A84;line-height:1.8;letter-spacing:0.03em}
+.hero-rule{width:32px;height:1px;background:#B8D4C0;margin:20px auto 0}
+.wrap{max-width:420px;margin:0 auto;padding:0 20px}
+.block{margin-bottom:28px}
+.lbl{font-size:9px;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:#A0BEA8;margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:11px;font-weight:400;padding:5px 12px;border-radius:99px;background:#EAF3EC;color:#3A7A50;border:1px solid #C8E0CE}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:22px}
+.tab{background:#fff;border:1px solid #DDE8DF;border-radius:12px;padding:12px 4px;cursor:pointer;transition:all 0.16s;-webkit-appearance:none;outline:none;display:flex;align-items:center;justify-content:center}
+.tab:active{transform:scale(0.96)}
+.tab.active{background:#EAF3EC;border-color:#7AB88A}
+.tab-name{font-size:12px;font-weight:500;color:#A0BEA8;letter-spacing:0.02em}
+.tab.active .tab-name{color:#3A7A50}
+.card{background:#fff;border:1px solid #DDE8DF;border-radius:18px;overflow:hidden;transition:opacity 0.14s ease,transform 0.14s ease}
+.card.fade{opacity:0;transform:translateY(4px)}
+.srow{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #EEF4F0}
+.stat{padding:16px 6px;text-align:center;position:relative}
+.stat:not(:last-child)::after{content:'';position:absolute;right:0;top:22%;height:56%;width:1px;background:#EEF4F0}
+.sv{display:block;font-size:15px;font-weight:500;color:#1A2B1E;margin-bottom:3px;line-height:1.2}
+.sl{display:block;font-size:9px;font-weight:500;color:#A0BEA8;text-transform:uppercase;letter-spacing:0.1em}
+.grow{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid #EEF4F0;gap:10px}
+.glbl{font-size:9px;font-weight:500;color:#A0BEA8;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px}
+.gval{font-size:15px;font-weight:500;color:#1A2B1E}
+.gbadge{font-size:11px;color:#3A7A50;padding:4px 11px;background:#EAF3EC;border-radius:99px;border:1px solid #C8E0CE;white-space:nowrap;flex-shrink:0}
+.sh{font-size:9px;font-weight:500;color:#A0BEA8;text-transform:uppercase;letter-spacing:0.14em;padding:14px 16px 8px}
+.steps{padding:0 16px 4px;display:flex;flex-direction:column;gap:13px}
+.step{display:flex;gap:11px;align-items:flex-start}
+.snum{width:26px;height:26px;border-radius:50%;border:1px solid #C8E0CE;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#3A7A50;flex-shrink:0;margin-top:1px}
+.stitle{font-size:13px;font-weight:500;color:#1A2B1E;margin-bottom:3px;line-height:1.3}
+.sdesc{font-size:12px;font-weight:300;color:#7A9A84;line-height:1.65}
+.tip{margin:14px 16px 18px;padding:12px 14px;border-radius:10px;background:#EAF3EC;border-left:2px solid #7AB88A}
+.tip p{font-size:12px;font-weight:300;color:#3A7A50;line-height:1.7}
+.footer{text-align:center;padding:28px 24px 8px;font-size:11px;font-weight:300;color:#B8D4C0;letter-spacing:0.06em}
+</style>
+</head>
+<body>
+<div class="hero">
+  <p class="hero-origin">Inkawasi · Cusco · 1850 msnm</p>
+  <h1 class="hero-name">Efímero</h1>
+  <p class="hero-meta">Geisha · Lavado anaeróbico<br>Mario Quispe Torres · Tueste medio</p>
+  <div class="hero-rule"></div>
+</div>
+<div class="wrap">
+  <div class="block">
+    <p class="lbl">Notas de cata</p>
+    <div class="pills">
+      <span class="pill">Té de rosas</span><span class="pill">Jazmín</span><span class="pill">Flor de limón</span><span class="pill">Lima dulce</span>
+    </div>
+  </div>
+  <div class="block">
+    <p class="lbl">Método</p>
+    <div class="tabs">
+      <button class="tab active" onclick="go('v60',this)"><span class="tab-name">V60</span></button>
+      <button class="tab" onclick="go('origami',this)"><span class="tab-name">Origami</span></button>
+      <button class="tab" onclick="go('aeropress',this)"><span class="tab-name">Aeropress</span></button>
+      <button class="tab" onclick="go('chemex',this)"><span class="tab-name">Chemex</span></button>
+    </div>
+  </div>
+  <div class="card" id="card">
+    <div class="srow" id="t1"></div>
+    <div class="srow" id="t2"></div>
+    <div class="grow" id="gr"></div>
+    <p class="sh">Protocolo de extracción</p>
+    <div class="steps" id="st"></div>
+    <div class="tip" id="tp"></div>
+  </div>
+</div>
+<p class="footer">Efímero · Guía de Brewing</p>
+<script>
+var D={
+v60:{t1:[['1 : 16','Ratio'],['15 g','Café'],['240 ml','Agua']],t2:[['90 °C','Temp.'],['2:20 min','Tiempo'],['~1.30%','TDS est.']],g:'Media',m:'~680–720 µm',s:[['Bloom — 30 ml · 40 seg','Saturar en espiral suave. El anaeróbico retiene mucho CO₂ — respetar los 40 seg completos antes de continuar.'],['70 ml · 18 seg','Espiral circular desde el centro hacia afuera. No llegar al borde del filtro. Las notas florales se extraen en esta fase.'],['70 ml · 18 seg','Mismo patrón. Mantener el nivel estable sin agitar. La lima dulce y el jazmín se abren aquí.'],['70 ml · 15 seg','Cierre fino al centro. Dejar drenar completamente. Tiempo total esperado: 2:10–2:30 min.']],tip:'Si la taza sabe muy fermentada, muele un step más grueso y baja el agua a 89 °C. La lima dulce y el jazmín aparecen bien entre 1:30 y 2:00 min.'},
+origami:{t1:[['1 : 15','Ratio'],['15 g','Café'],['225 ml','Agua']],t2:[['91 °C','Temp.'],['2:10 min','Tiempo'],['~1.35%','TDS est.']],g:'Media',m:'~650–700 µm',s:[['Bloom — 30 ml · 35 seg','El Origami drena más rápido que el V60. Bloom en espiral controlada; no exceder el nivel del filtro plisado.'],['65 ml · 18 seg','Vertido circular uniforme desde el centro. El cono favorece una extracción limpia de los florales.'],['65 ml · 18 seg','Segundo pulso al mismo ritmo. La apertura del fondo potencia la textura sedosa del Efímero.'],['65 ml · 14 seg','Cierre al centro. Drenaje más veloz — vigilar que no baje de 2:00 min. Total: 2:00–2:15 min.']],tip:'El Origami amplifica la textura sedosa del Efímero. Si drena en menos de 1:50 min, ajusta la molienda un tick más fina.'},
+aeropress:{t1:[['1 : 12','Ratio'],['15 g','Café'],['180 ml','Agua']],t2:[['88 °C','Temp.'],['1:40 min','Tiempo'],['~1.50%','TDS est.']],g:'Media-fina',m:'~520–570 µm',s:[['Posición invertida — Bloom 30 ml · 20 seg','Colocar invertido. Verter los 30 ml y agitar 3 veces con cuchara plana. Bloom corto pero suficiente.'],['150 ml · 25 seg','Verter en espiral, agitar 4 veces. Tapar con émbolo sin presionar. 88 °C protege el jazmín y el té de rosas.'],['Infusión — 30 seg','Reposar sin tocar. En esta fase se extrae el té de rosas y la flor de limón. No reducir este tiempo.'],['Presionar — 20 seg','Voltear con cuidado y presionar lento y parejo. Parar antes del silbido de aire. Total: ~1:35–1:45 min.']],tip:'El Aeropress concentra la lima dulce y amplifica el cuerpo. Si aparece amargor, subir molienda a 600 µm. Presión baja y constante.'},
+chemex:{t1:[['1 : 16','Ratio'],['20 g','Café'],['320 ml','Agua']],t2:[['92 °C','Temp.'],['2:50 min','Tiempo'],['~1.25%','TDS est.']],g:'Media-gruesa',m:'~820–870 µm',s:[['Bloom — 40 ml · 45 seg','El filtro grueso del Chemex requiere saturación completa. Espiral amplia y lenta; esperar hasta que cese el burbujeo.'],['90 ml · 22 seg','Primer pulso circular desde el centro. La molienda gruesa compensa el filtro denso y protege los florales.'],['90 ml · 22 seg','Segundo pulso uniforme. No dejar que el nivel baje del todo entre vertidos.'],['100 ml · 22 seg','Cierre lento al centro. Drenaje esperado: 2:40–3:00 min. La taza más clara y brillante de todos los métodos.']],tip:'El Chemex produce la versión más limpia del Efímero. El té de rosas y la flor de limón brillan. Si sabe aguado, reducir a ratio 1:15.'}
+};
+var cur='v60';
+function go(k,b){if(k===cur)return;cur=k;document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});b.classList.add('active');var c=document.getElementById('card');c.classList.add('fade');setTimeout(function(){draw(k);c.classList.remove('fade')},140);}
+function s(v,l){return '<div class="stat"><span class="sv">'+v+'</span><span class="sl">'+l+'</span></div>';}
+function draw(k){var r=D[k];
+document.getElementById('t1').innerHTML=r.t1.map(function(x){return s(x[0],x[1])}).join('');
+document.getElementById('t2').innerHTML=r.t2.map(function(x){return s(x[0],x[1])}).join('');
+document.getElementById('gr').innerHTML='<div><div class="glbl">Molienda</div><div class="gval">'+r.g+'</div></div><span class="gbadge">'+r.m+'</span>';
+document.getElementById('st').innerHTML=r.s.map(function(x,i){return '<div class="step"><div class="snum">'+(i+1)+'</div><div><div class="stitle">'+x[0]+'</div><div class="sdesc">'+x[1]+'</div></div></div>'}).join('');
+document.getElementById('tp').innerHTML='<p>'+r.tip+'</p>';}
+draw('v60');
+</script>
+</body>
+</html>
